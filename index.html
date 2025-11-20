@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Запись на стене | ВКонтакте</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #edeef0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Анимация появления уведомления */
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .system-notify {
+            animation: slideDown 0.5s ease-out forwards;
+        }
+        /* Стиль для фото */
+        .post-image-container {
+            width: 100%;
+            background-color: #f0f0f0;
+            overflow: hidden;
+            position: relative;
+        }
+        .post-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        /* Белая полоса для скрытия артефактов снизу фото */
+        .image-mask-stripe {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 35px; /* Увеличил высоту полосы */
+            background-color: white;
+            z-index: 10;
+        }
+        .vk-logo-blue {
+            color: #0077FF;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-[#edeef0]">
+
+    <!-- Основной контейнер телефона -->
+    <div class="w-full max-w-md bg-[#edeef0] h-[100vh] sm:h-[850px] relative flex flex-col shadow-2xl sm:rounded-xl overflow-hidden">
+        
+        <!-- Системное уведомление -->
+        <div class="bg-[#2d81e0] text-white px-4 py-3 shadow-md z-30 system-notify flex items-start gap-3">
+            <i class="fa-solid fa-lock text-white/80 mt-0.5"></i>
+            <div class="flex-1">
+                <div class="font-medium text-sm">Приватный доступ</div>
+                <div class="text-xs text-white/80 mt-0.5 leading-snug">Запись доступна по прямой ссылке. Комментирование отключено настройками приватности автора.</div>
+            </div>
+        </div>
+
+        <!-- Шапка приложения -->
+        <div class="bg-white h-[52px] flex items-center justify-between px-3 shrink-0 border-b border-gray-200 z-20 relative">
+            <div class="flex items-center">
+                <a href="https://vk.com/" class="text-[#2d81e0] p-2 active:opacity-60 transition-opacity">
+                    <i class="fa-solid fa-arrow-left text-xl"></i>
+                </a>
+            </div>
+            <div class="flex items-center gap-2 mr-6"> <!-- mr-6 для компенсации отсутствия правой иконки -->
+                <i class="fa-brands fa-vk text-[#0077FF] text-2xl"></i>
+                <span class="font-bold text-[17px] text-black">ВКонтакте</span>
+            </div>
+            <div class="flex items-center w-[30px]">
+                <!-- Три точки убраны -->
+            </div>
+        </div>
+
+        <!-- Контент -->
+        <div class="flex-1 overflow-y-auto no-scrollbar pb-10 bg-[#edeef0]">
+            
+            <!-- Пост -->
+            <div class="bg-white mb-2 pb-1 mt-2 rounded-t-xl sm:rounded-none">
+                
+                <!-- Автор -->
+                <div class="p-3 flex gap-3">
+                    <img src="https://ui-avatars.com/api/?name=Andrey+Pashkevich&background=222&color=fff&size=128" class="w-10 h-10 rounded-full border border-gray-100">
+                    <div class="flex flex-col justify-center">
+                        <div class="flex items-center gap-1">
+                            <span class="font-bold text-[#2a5885] text-[15px]">Андрей Пашкевич</span>
+                        </div>
+                        <span class="text-xs text-gray-400">сегодня в 09:15 · <i class="fa-solid fa-earth-americas text-[10px]"></i></span>
+                    </div>
+                </div>
+
+                <!-- Текст поста -->
+                <div class="px-3 text-[15px] leading-snug text-black pb-2">
+                    <p class="mb-2">Я больше не могу молчать. Пацаны, можете смеяться, можете скринить, мне плевать. 😤</p>
+                    <p class="mb-2">Маша Белова из 6 "Б"... Я тебя люблю. Реально люблю. ❤️</p>
+                    <p class="mb-2">Когда мы сегодня столкнулись в столовке и ты посмотрела на меня... я понял, что ты единственная нормальная девчонка в этой школе. Ты не такая как эти фифы из 7-го. Ты настоящая.</p>
+                    <p class="mb-2">Да, я из 6 "А", мы типа враги классов и всё такое. Но мне пофиг на войну классов. Я хочу носить твой портфель.</p>
+                    <p class="text-[#2a5885] text-sm mt-3 font-medium">#признание #6А_и_6Б #Маша #Любовь #ПлеватьНаВсех</p>
+                </div>
+
+                <!-- Фото -->
+                <div class="post-image-container">
+                    <img src="https://i.ibb.co/VcQ006Zf/Gemini-Generated-Image-yxh8bkyxh8bkyxh8.png" alt="Фото Маши">
+                    <!-- Белая полоса внизу для перекрытия логотипа -->
+                    <div class="image-mask-stripe"></div>
+                </div>
+
+                <!-- Статистика -->
+                <div class="px-4 py-3 flex justify-between items-center border-b border-gray-100">
+                    <div class="flex items-center gap-5 text-[#818c99]">
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-heart text-[#ff3347]"></i>
+                            <span class="text-sm font-medium text-[#ff3347]">142</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-comment text-[#2d81e0]"></i>
+                            <span class="text-sm font-medium text-[#2d81e0]">34</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-share"></i>
+                            <span class="text-sm font-medium">21</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1 text-xs text-gray-300">
+                        <i class="fa-regular fa-eye"></i>
+                        <span>5.8K</span>
+                    </div>
+                </div>
+
+                <!-- Комментарии -->
+                <div class="py-2">
+                    <div class="px-3 text-gray-500 text-sm mb-3 font-medium">Комментарии (34)</div>
+
+                    <!-- Коммент 1: Маша (Шок) -->
+                    <div class="px-3 py-2 flex gap-3">
+                        <img src="https://ui-avatars.com/api/?name=Masha+Belova&background=FF69B4&color=fff" class="w-8 h-8 rounded-full mt-1">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-[#2a5885] font-semibold text-[13px]">Маша Белова</span>
+                            </div>
+                            <div class="text-[14px] text-black leading-snug mt-0.5">
+                                Андрей... 😳 Я просто в шоке... Я думала ты меня ненавидишь, как и все ваши пацаны из "А"...
+                            </div>
+                            <div class="flex gap-3 mt-1 text-xs text-gray-400">
+                                <span>55 минут назад</span>
+                                <span class="text-[#2a5885]">Ответить</span>
+                                <span class="flex items-center gap-1 text-[#ff3347]"><i class="fa-solid fa-heart text-[10px]"></i> 68</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ответ Андрея Маше -->
+                    <div class="px-3 py-1 flex gap-3 pl-14">
+                        <img src="https://ui-avatars.com/api/?name=Andrey+Pashkevich&background=222&color=fff" class="w-8 h-8 rounded-full mt-1">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-[#2a5885] font-semibold text-[13px]">Андрей Пашкевич</span>
+                                <span class="text-gray-400 text-[10px]">Автор</span>
+                            </div>
+                            <div class="text-[14px] text-black leading-snug mt-0.5">
+                                Маш, я никогда тебя не ненавидел. Я просто боялся подойти. Давай поговорим?
+                            </div>
+                            <div class="flex gap-3 mt-1 text-xs text-gray-400">
+                                <span>50 минут назад</span>
+                                <span class="flex items-center gap-1"><i class="fa-regular fa-heart text-[10px]"></i> 25</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Коммент 2: Подруга Маши (Из Б) -->
+                    <div class="px-3 py-2 flex gap-3 mt-1">
+                        <img src="https://ui-avatars.com/api/?name=Katya+S&background=9C27B0&color=fff" class="w-8 h-8 rounded-full mt-1">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-[#2a5885] font-semibold text-[13px]">Катя Смирнова</span>
+                            </div>
+                            <div class="text-[14px] text-black leading-snug mt-0.5">
+                                Мааааш, ну ты посмотри какой он милый! 😍 Я же говорила что он на тебя смотрел! А я думала он драться лезет тогда в коридоре...
+                            </div>
+                            <div class="flex gap-3 mt-1 text-xs text-gray-400">
+                                <span>45 минут назад</span>
+                                <span class="text-[#2a5885]">Ответить</span>
+                                <span class="flex items-center gap-1"><i class="fa-regular fa-heart text-[10px]"></i> 34</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Коммент 3: Хейтер (Рандом) -->
+                    <div class="px-3 py-2 flex gap-3 mt-1">
+                        <img src="https://ui-avatars.com/api/?name=Kirill+L&background=red&color=fff" class="w-8 h-8 rounded-full mt-1">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-[#2a5885] font-semibold text-[13px]">Кирилл Логинов</span>
+                            </div>
+                            <div class="text-[14px] text-black leading-snug mt-0.5">
+                                Боже, какой кринж 🤮🤮 Шекспир 6 "А" класса. Удалите ему интернет.
+                            </div>
+                            <div class="flex gap-3 mt-1 text-xs text-gray-400">
+                                <span>40 минут назад</span>
+                                <span class="text-[#2a5885]">Ответить</span>
+                                <span class="flex items-center gap-1"><i class="fa-regular fa-heart text-[10px]"></i> 3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Коммент 4: Пацан из 6Б (Наезд) -->
+                    <div class="px-3 py-2 flex gap-3 mt-1">
+                        <img src="https://ui-avatars.com/api/?name=Artem+V&background=444&color=fff" class="w-8 h-8 rounded-full mt-1">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-[#2a5885] font-semibold text-[13px]">Артем Волков</span>
+                            </div>
+                            <div class="text-[14px] text-black leading-snug mt-0.5">
+                                Пашкевич, ты че к нашим лезешь? Свой этаж попутал? Смотри, Машка хорошая девчонка, обидишь — с нами будешь разговаривать. 👊
+                            </div>
+                            <div class="flex gap-3 mt-1 text-xs text-gray-400">
+                                <span>35 минут назад</span>
+                                <span class="text-[#2a5885]">Ответить</span>
+                                <span class="flex items-center gap-1"><i class="fa-solid fa-heart text-[10px] text-red-500"></i> 12</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Коммент 5: Училка (Наталья Викторовна) -->
+                    <div class="px-3 py-2 flex gap-3 mt-1 bg-red-50/50">
+                        <img src="https://ui-avatars.com/api/?name=Natalya+V&background=555&color=fff" class="w-8 h-8 rounded-full mt-1">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-[#2a5885] font-semibold text-[13px]">Наталья Викторовна</span>
+                            </div>
+                            <div class="text-[14px] text-black leading-snug mt-0.5">
+                                Пашкевич! Вместо того чтобы романы в интернете крутить, лучше бы правила пунктуации повторил! "Пацаны" — это обращение, выделяется запятой. Стыдно, Андрей, 6 класс! Завтра дневник на стол.
+                            </div>
+                            <div class="flex gap-3 mt-1 text-xs text-gray-400">
+                                <span>30 минут назад</span>
+                                <span class="text-[#2a5885]">Ответить</span>
+                                <span class="flex items-center gap-1"><i class="fa-regular fa-heart text-[10px]"></i> 89</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Коммент 6: Полина (Ревность из Б) -->
+                    <div class="px-3 py-2 flex gap-3 mt-1">
+                        <img src="https://ui-avatars.com/api/?name=Polina+M&background=551A8B&color=fff" class="w-8 h-8 rounded-full mt-1">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-[#2a5885] font-semibold text-[13px]">Полина Максимова</span>
+                            </div>
+                            <div class="text-[14px] text-black leading-snug mt-0.5">
+                                Пфф, нашел кого выбирать. 🙄 Белова же вообще странная, вечно со своими книжками. Ну и вкус у тебя, Пашкевич. Я думала ты нормальный.
+                            </div>
+                            <div class="flex gap-3 mt-1 text-xs text-gray-400">
+                                <span>18 минут назад</span>
+                                <span class="text-[#2a5885]">Ответить</span>
+                                <span class="flex items-center gap-1"><i class="fa-regular fa-heart text-[10px]"></i> 2</span>
+                            </div>
+                        </div>
+                    </div>
+
+                     <!-- Коммент 7: Опять Маша -->
+                     <div class="px-3 py-2 flex gap-3 mt-1 bg-blue-50/30 border-l-2 border-blue-500">
+                        <img src="https://ui-avatars.com/api/?name=Masha+Belova&background=FF69B4&color=fff" class="w-8 h-8 rounded-full mt-1">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-[#2a5885] font-semibold text-[13px]">Маша Белова</span>
+                            </div>
+                            <div class="text-[14px] text-black leading-snug mt-0.5">
+                                <span class="text-[#2a5885]">Андрей</span>, жду тебя после уроков на крыльце. И не бойся, портфель сама донесу)) ❤️ Не слушай никого!
+                            </div>
+                            <div class="flex gap-3 mt-1 text-xs text-gray-400">
+                                <span>15 минут назад</span>
+                                <span class="text-[#2a5885]">Ответить</span>
+                                <span class="flex items-center gap-1"><i class="fa-solid fa-heart text-[10px] text-red-500"></i> 156</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Коммент 8: Умник (Не из А) -->
+                     <div class="px-3 py-2 flex gap-3 mt-1">
+                        <img src="https://ui-avatars.com/api/?name=Dima+K&background=444&color=fff" class="w-8 h-8 rounded-full mt-1">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-[#2a5885] font-semibold text-[13px]">Дима Кузнецов</span>
+                            </div>
+                            <div class="text-[14px] text-black leading-snug mt-0.5">
+                                Романтика романтикой, а контрольную по математике никто не отменял. Советую повторить дроби. 🤓
+                            </div>
+                            <div class="flex gap-3 mt-1 text-xs text-gray-400">
+                                <span>8 минут назад</span>
+                                <span class="text-[#2a5885]">Ответить</span>
+                                <span class="flex items-center gap-1"><i class="fa-regular fa-heart text-[10px]"></i> 1</span>
+                            </div>
+                        </div>
+                    </div>
+
+                     <!-- Коммент 9: Спам Бот -->
+                     <div class="px-3 py-2 flex gap-3 mt-1 opacity-60">
+                        <img src="https://ui-avatars.com/api/?name=Free+Stickers&background=eee&color=333" class="w-8 h-8 rounded-full mt-1">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-[#2a5885] font-semibold text-[13px]">Стикеры Бесплатно</span>
+                            </div>
+                            <div class="text-[14px] text-black leading-snug mt-0.5">
+                                👉 Раздача стикеров! Заходи ко мне на стену, пока не прикрыли! 🔥🔥🔥
+                            </div>
+                            <div class="flex gap-3 mt-1 text-xs text-gray-400">
+                                <span>5 минут назад</span>
+                                <span class="text-[#2a5885]">Ответить</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Коммент 10: Просто смайл -->
+                     <div class="px-3 py-2 flex gap-3 mt-1">
+                        <img src="https://ui-avatars.com/api/?name=Sasha+T&background=123456&color=fff" class="w-8 h-8 rounded-full mt-1">
+                        <div class="flex-1">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-[#2a5885] font-semibold text-[13px]">Саша Титов</span>
+                            </div>
+                            <div class="text-[14px] text-black leading-snug mt-0.5">
+                                🗿🗿🗿
+                            </div>
+                            <div class="flex gap-3 mt-1 text-xs text-gray-400">
+                                <span>2 минуты назад</span>
+                                <span class="text-[#2a5885]">Ответить</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Подвал "Приватность" -->
+        <div class="bg-white border-t border-gray-200 p-3 text-center z-30">
+             <div class="inline-flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-full">
+                <i class="fa-solid fa-ban text-gray-400"></i>
+                <span class="text-gray-500 text-sm font-medium">Комментирование ограничено</span>
+             </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
